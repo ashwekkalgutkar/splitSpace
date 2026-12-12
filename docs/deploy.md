@@ -15,4 +15,4 @@ Import the repository with the repository root as the project root.
 - Build command: `npm run build --workspace=@splitspace/shared && npm run build --workspace=@splitspace/client`
 - Output directory: `client/dist`
 - Start command: none; Vercel serves the static build.
-- Update `RENDER_URL_PLACEHOLDER` in `vercel.json` to the deployed Render origin before deployment.
+- The `/api` rewrite in `vercel.json` targets `https://splitspace-api-c3pm.onrender.com`; update it if the Render service URL changes.
