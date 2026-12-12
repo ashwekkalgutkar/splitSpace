@@ -1,0 +1,25 @@
+@media print {
+  .no-print,
+  .paper-grain,
+  nav,
+  button.no-print {
+    display: none !important;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .khata-shell {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .perforated-sheet {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border: 1px solid var(--ink);
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+
+  --paper: #f2ead8;
+  --paper-2: #e9dfc6;
+  --ink: #1b1a17;
+  --ink-muted: rgba(27, 26, 23, 0.68);
+  --cobalt: #1b4db8;
+  --sindoor: #e5452b;
+  --haldi: #f4b323;
+  --rule: rgba(27, 26, 23, 0.18);
+  --margin-red: rgba(229, 69, 43, 0.6);
+
+  --font-display: 'Archivo Variable', 'Archivo', sans-serif;
+  --font-ui: 'Instrument Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-stamp: 'Special Elite', monospace;
+  --font-devanagari: 'Tiro Devanagari Hindi', serif;
+
+  --ease-khata: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sharp: 2px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+}

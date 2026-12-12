@@ -1,0 +1,214 @@
+.khata-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-khata), background-color 140ms var(--ease-khata);
+  text-decoration: none;
+}
+
+.khata-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.khata-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+
+.khata-btn--md {
+  padding: 0.55rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.khata-btn--sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+.khata-btn--primary {
+  background-color: var(--sindoor);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.khata-btn--cobalt {
+  background-color: var(--cobalt);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.khata-btn--secondary {
+  background-color: var(--paper-2);
+  color: var(--ink);
+}
+
+.khata-btn--ghost {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.khata-btn--ghost:hover:not(:disabled) {
+  border-color: var(--rule);
+  background-color: var(--paper-2);
+}
+
+.khata-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.khata-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.khata-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 0.45rem 0.15rem;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+}
+
+.khata-input--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.khata-input[aria-invalid='true'] {
+  border-bottom-color: var(--sindoor);
+}
+
+.khata-error-text {
+  font-size: 0.8125rem;
+  color: var(--sindoor);
+  margin: 0;
+}
+
+.khata-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  padding: 0.45rem 0.25rem;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.khata-select-content,
+.khata-popover-content {
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  padding: 0.25rem;
+  z-index: 60;
+  min-width: 180px;
+}
+
+.khata-select-item {
+  padding: 0.4rem 0.65rem;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  color: var(--ink);
+  outline: none;
+}
+
+.khata-select-item[data-highlighted] {
+  background-color: var(--paper-2);
+  color: var(--cobalt);
+}
+
+.khata-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 26, 23, 0.48);
+  z-index: 50;
+}
+
+.khata-dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 520px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  padding: var(--space-5);
+  z-index: 55;
+}
+
+.khata-toast-viewport {
+  position: fixed;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(90vw, 360px);
+  z-index: 100;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.khata-toast-root {
+  background-color: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-left: 4px solid var(--cobalt);
+  border-radius: var(--radius-sharp);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.khata-toast-root--error {
+  border-left-color: var(--sindoor);
+}
+
+.khata-skeleton {
+  height: 1rem;
+  background-color: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+}
+
+.khata-kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  background-color: var(--paper-2);
+  color: var(--ink);
+}
