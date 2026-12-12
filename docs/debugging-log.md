@@ -27,3 +27,10 @@
 - **Root cause:** The development environment had `legacy-peer-deps=true`, so the lockfile was generated without the peer dependencies that CI's default npm configuration expects.
 - **Fix:** Regenerate the lockfile with standard peer resolution and commit `.npmrc` with `legacy-peer-deps=false` so local npm settings cannot silently produce an incompatible lockfile.
 - **Regression check:** Run `npm ci` from a clean directory, then run lint, typecheck, build, and the full test suite.
+
+## Clean-checkout lint cannot resolve shared types
+
+- **Symptom:** ESLint reports unresolved types for client imports from `@splitspace/shared` after a clean install.
+- **Root cause:** The package's public type export points to generated `shared/dist` declarations, which do not exist until the shared workspace is built.
+- **Fix:** Build the shared workspace before running ESLint in the root lint script.
+- **Regression check:** Run the root lint script after a clean install, followed by typecheck, build, and all tests.

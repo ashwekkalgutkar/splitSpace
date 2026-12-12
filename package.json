@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "npm run build --workspace=@splitspace/shared && npm run build --workspace=@splitspace/server && npm run build --workspace=@splitspace/client",
-    "lint": "eslint .",
+    "lint": "npm run build --workspace=@splitspace/shared && eslint .",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md}\"",
     "typecheck": "npm run build --workspace=@splitspace/shared && npm run typecheck --workspace=@splitspace/shared && npm run typecheck --workspace=@splitspace/server && npm run typecheck --workspace=@splitspace/client",
     "test": "npm run test:shared && npm run test:server && npm run test:client",
