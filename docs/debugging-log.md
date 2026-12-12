@@ -41,3 +41,10 @@
 - **Root cause:** `NODE_ENV=production` makes `npm ci` omit development dependencies, including the TypeScript compiler and type packages required to build the server.
 - **Fix:** Include development dependencies during the build with `npm ci --include=dev`; pin Render to the Node 20 version used in CI.
 - **Regression check:** Deploy with the documented Render build command and verify `/api/health`.
+
+## Vercel workspace build cannot find TypeScript
+
+- **Symptom:** Vercel installs the selected client workspaces but fails running `tsc` while building `@splitspace/shared`.
+- **Root cause:** The selected workspaces relied on the repository root's TypeScript dev dependency, which is not included in Vercel's scoped workspace installation.
+- **Fix:** Declare TypeScript as a dev dependency in both `client` and `shared`, which each run `tsc`.
+- **Regression check:** Run a clean install of the selected workspaces with development dependencies, then run the shared and client builds.
