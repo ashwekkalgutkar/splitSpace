@@ -20,3 +20,10 @@
 - **Root cause:** `dotenv/config` resolves `.env` relative to the workspace process directory, which is `server` for workspace scripts.
 - **Fix:** Load the repository-root `.env` by path from a shared server config module used by both the seed script and API entry point.
 - **Regression check:** A server unit test verifies that the shared loader passes the repository-root `.env` path to dotenv.
+
+## Clean CI install fails on optional peer dependencies
+
+- **Symptom:** GitHub Actions fails at `npm ci` because the lockfile's `picomatch` version does not satisfy `fdir`'s optional peer dependency.
+- **Root cause:** The development environment had `legacy-peer-deps=true`, so the lockfile was generated without the peer dependencies that CI's default npm configuration expects.
+- **Fix:** Regenerate the lockfile with standard peer resolution and commit `.npmrc` with `legacy-peer-deps=false` so local npm settings cannot silently produce an incompatible lockfile.
+- **Regression check:** Run `npm ci` from a clean directory, then run lint, typecheck, build, and the full test suite.
