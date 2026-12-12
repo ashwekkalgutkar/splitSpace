@@ -10,9 +10,9 @@ Create a Web Service from the repository root.
 
 ## Vercel client
 
-Import the repository with the repository root as the project root.
+Use the repository root as the project root for the root `vercel.json`. If Vercel's workspace picker sets the project root to `client`, `client/vercel.json` configures the same rewrites with the workspace-relative `dist` output.
 
 - Build command: `npm run build --workspace=@splitspace/shared && npm run build --workspace=@splitspace/client`
-- Output directory: `client/dist`
+- Output directory: `client/dist` when the repository is the project root, or `dist` when `client` is the project root.
 - Start command: none; Vercel serves the static build.
-- The `/api` rewrite in `vercel.json` targets `https://splitspace-api-c3pm.onrender.com`; update it if the Render service URL changes.
+- The `/api` rewrite in the active `vercel.json` (repository root or `client`) targets `https://splitspace-api-c3pm.onrender.com`; update it if the Render service URL changes.
