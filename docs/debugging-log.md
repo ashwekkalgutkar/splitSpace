@@ -34,3 +34,10 @@
 - **Root cause:** The package's public type export points to generated `shared/dist` declarations, which do not exist until the shared workspace is built.
 - **Fix:** Build the shared workspace before running ESLint in the root lint script.
 - **Regression check:** Run the root lint script after a clean install, followed by typecheck, build, and all tests.
+
+## Render build omits TypeScript declarations
+
+- **Symptom:** Render's server build reports missing declarations for Node.js, Express, and other packages.
+- **Root cause:** `NODE_ENV=production` makes `npm ci` omit development dependencies, including the TypeScript compiler and type packages required to build the server.
+- **Fix:** Include development dependencies during the build with `npm ci --include=dev`; pin Render to the Node 20 version used in CI.
+- **Regression check:** Deploy with the documented Render build command and verify `/api/health`.

@@ -4,9 +4,9 @@
 
 Create a Web Service from the repository root.
 
-- Build command: `npm ci && npm run build --workspace=@splitspace/shared && npm run build --workspace=@splitspace/server`
+- Build command: `npm ci --include=dev && npm run build --workspace=@splitspace/shared && npm run build --workspace=@splitspace/server`
 - Start command: `npm run start --workspace=@splitspace/server`
-- Environment: set `NODE_ENV=production`, `MONGO_URI` to a replica-set MongoDB URI, `JWT_SECRET` to a private value of at least 32 characters, and `CLIENT_ORIGIN` to the deployed Vercel origin.
+- Environment: set `NODE_ENV=production`, `NODE_VERSION=20.19.0`, `MONGO_URI` to a replica-set MongoDB URI, `JWT_SECRET` to a private value of at least 32 characters, and `CLIENT_ORIGIN` to the deployed Vercel origin.
 
 ## Vercel client
 
