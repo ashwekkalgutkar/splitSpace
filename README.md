@@ -4,7 +4,7 @@
 
 Shared expenses for people who live together.
 
-<!-- TODO(me): Add the deployed demo URL when one is available. -->
+**Live demo:** [split-space-mqqy-ten.vercel.app](https://split-space-mqqy-ten.vercel.app/)
 
 Demo login for locally seeded data: `demo@splitspace.in` / `splitspace123`.
 
