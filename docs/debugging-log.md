@@ -1,0 +1,22 @@
+# Debugging Log
+
+## Deprecated TypeScript module resolution
+
+- **Symptom:** VS Code reports that `moduleResolution: "node"` is deprecated and will stop working in TypeScript 7.
+- **Root cause:** The server and shared CommonJS TypeScript configs select the legacy `node10` resolution strategy.
+- **Fix:** Use the `Node16` module and resolution modes in those configs with `isolatedModules` enabled for `ts-jest` compatibility. The workspace package scopes preserve CommonJS output, and shared's ESM build retains its existing `Bundler` configuration.
+- **Regression check:** Build and typecheck server/shared and run their Jest suites.
+
+## Client typecheck failures
+
+- **Symptom:** The client typecheck rejects `KhataLayout` props passed as `string | undefined` and cannot find `screen` or `waitFor` from React Testing Library.
+- **Root cause:** `exactOptionalPropertyTypes` distinguishes omitted optional props from explicitly undefined values, and the client did not declare React Testing Library's `@testing-library/dom` peer dependency.
+- **Fix:** Allow explicit `undefined` for the optional layout metadata and add `@testing-library/dom` to the client development dependencies.
+- **Regression check:** Run the full workspace typecheck and client tests.
+
+## Seed command cannot load root environment
+
+- **Symptom:** Running the seed workspace command reports `MONGO_URI` and `JWT_SECRET` as missing even though the repository-root `.env` exists.
+- **Root cause:** `dotenv/config` resolves `.env` relative to the workspace process directory, which is `server` for workspace scripts.
+- **Fix:** Load the repository-root `.env` by path from a shared server config module used by both the seed script and API entry point.
+- **Regression check:** A server unit test verifies that the shared loader passes the repository-root `.env` path to dotenv.
